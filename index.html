@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Axius</title>
+    <style>
+        /* Couleurs de la charte Regicom (bleu pétrole #024457, bleu clair #E3EFF5),
+           reprises de la documentation hebergementbyregicom.fr ; mode sombre selon le système. */
+        :root {
+            --bg: #F5F8FA;
+            --surface: #FFFFFF;
+            --text: #16232B;
+            --muted: #4A5A66;
+            --border: #D3DEE5;
+            --primary: #024457;
+            --primary-soft: #E3EFF5;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0B1A22;
+                --surface: #102733;
+                --text: #E6EEF3;
+                --muted: #A7BAC6;
+                --border: #24404F;
+                --primary: #9EC8DC;
+                --primary-soft: #13364A;
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            max-width: 46rem;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            background: var(--bg);
+            color: var(--text);
+            font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        header.hero {
+            background: #024457;
+            color: #fff;
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin-bottom: 36px;
+        }
+
+        header.hero h1 { margin: 0 0 6px; font-size: 30px; color: #fff; }
+        header.hero p { margin: 6px 0; color: #9EC8DC; }
+
+        h2 {
+            font-size: 20px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 6px;
+            margin: 32px 0 14px;
+        }
+
+        a { color: var(--primary); }
+
+        code {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        footer {
+            margin-top: 48px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <h1>Axius</h1>
+        <p>Axius est un ensemble d'applications auto-hébergées.</p>
+    </header>
+    <footer>
+        <a href="confidentialite.html">Règles de confidentialité</a>
+    </footer>
+</body>
+</html>

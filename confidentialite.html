@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Règles de confidentialité – Axius</title>
+    <style>
+        /* Couleurs de la charte Regicom (bleu pétrole #024457, bleu clair #E3EFF5),
+           reprises de la documentation hebergementbyregicom.fr ; mode sombre selon le système. */
+        :root {
+            --bg: #F5F8FA;
+            --surface: #FFFFFF;
+            --text: #16232B;
+            --muted: #4A5A66;
+            --border: #D3DEE5;
+            --primary: #024457;
+            --primary-soft: #E3EFF5;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0B1A22;
+                --surface: #102733;
+                --text: #E6EEF3;
+                --muted: #A7BAC6;
+                --border: #24404F;
+                --primary: #9EC8DC;
+                --primary-soft: #13364A;
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            max-width: 46rem;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            background: var(--bg);
+            color: var(--text);
+            font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        header.hero {
+            background: #024457;
+            color: #fff;
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin-bottom: 36px;
+        }
+
+        header.hero h1 { margin: 0 0 6px; font-size: 30px; color: #fff; }
+        header.hero p { margin: 6px 0; color: #9EC8DC; }
+
+        h2 {
+            font-size: 20px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 6px;
+            margin: 32px 0 14px;
+        }
+
+        a { color: var(--primary); }
+
+        code {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        footer {
+            margin-top: 48px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <h1>Règles de confidentialité</h1>
+        <p>Ces règles décrivent l'utilisation faite des données Google par les applications Axius.</p>
+    </header>
+
+    <h2>Accès demandé à Google</h2>
+    <p>
+        Les applications Axius demandent uniquement l'autorisation d'<strong>envoyer des e-mails</strong>
+        depuis le compte Gmail qui les a autorisées (champ d'application <code>gmail.send</code>).
+    </p>
+
+    <h2>Utilisation des données</h2>
+    <ul>
+        <li>Aucun e-mail du compte n'est lu, conservé ni supprimé par les applications.</li>
+        <li>Les e-mails envoyés sont créés par les applications elles-mêmes, à la demande de leurs utilisateurs.</li>
+        <li>Aucune donnée n'est vendue ni transmise à des tiers.</li>
+        <li>Le jeton d'autorisation est conservé uniquement sur le serveur qui héberge les applications.</li>
+    </ul>
+
+    <h2>Retirer l'autorisation</h2>
+    <p>
+        L'autorisation peut être retirée à tout moment dans le compte Google :
+        <a href="https://myaccount.google.com/connections">Connexions à des applications et services tiers</a>.
+    </p>
+
+    <footer>
+        <a href="index.html">Axius</a> · Dernière mise à jour : 5 décembre 2026
+    </footer>
+</body>
+</html>
