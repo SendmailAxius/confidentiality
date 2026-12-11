@@ -1,0 +1,322 @@
+/*
+ * Pages de confidentialité d'Axius (index.html, confidentialite.html) : même style que la page d'accueil
+ * (public/assets/css/accueil.css) : fond presque noir avec halos cyan et violet, logo « AXIUS » en Orbitron,
+ * texte en Rajdhani, panneau en verre dépoli au contour en dégradé.
+ *
+ * Les pages restent autonomes (elles peuvent être servies seules, ex. GitHub Pages) : polices, favicon et styles
+ * sont copiés dans ce dossier (assets/), aucune ressource externe. Polices sous licence SIL OFL 1.1 (OFL-*.txt).
+ */
+
+/* Sous-ensemble « latin » : couvre le français (accents, œ, guillemets, €). */
+@font-face {
+    font-family: "Orbitron";
+    src: url("../fonts/orbitron-latin.woff2") format("woff2");
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+        U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Rajdhani";
+    src: url("../fonts/rajdhani-400-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+        U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Rajdhani";
+    src: url("../fonts/rajdhani-600-latin.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+        U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    --fond: #04060d;
+    --texte: #eef4ff;
+    --texte-doux: #b4c1d6;          /* texte courant : contraste ≈ 10:1 sur le panneau */
+    --texte-discret: #8291a8;
+    --cyan: #3ee6ff;
+    --violet: #9b7bff;
+    --verre: rgba(14, 20, 36, 0.62);
+    --trait: rgba(255, 255, 255, 0.08);
+    --focus: #ffd166;
+    --police-logo: "Orbitron", "Segoe UI", system-ui, sans-serif;
+    --police: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+    --police-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: dark;
+    background: var(--fond);
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    background: var(--fond);
+    color: var(--texte-doux);
+    font: 400 1.15rem/1.6 var(--police);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Halos de couleur flous, qui dérivent lentement derrière le contenu */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: 0;
+    width: 60vmax;
+    height: 60vmax;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(90px);
+    opacity: 0.28;
+}
+
+body::before {
+    top: -30vmax;
+    left: -18vmax;
+    background: radial-gradient(circle, var(--cyan) 0%, transparent 65%);
+    animation: derive-a 26s ease-in-out infinite alternate;
+}
+
+body::after {
+    right: -22vmax;
+    bottom: -32vmax;
+    background: radial-gradient(circle, var(--violet) 0%, transparent 65%);
+    animation: derive-b 32s ease-in-out infinite alternate;
+}
+
+@keyframes derive-a {
+    to { transform: translate(14vmax, 10vmax) scale(1.1); }
+}
+
+@keyframes derive-b {
+    to { transform: translate(-12vmax, -8vmax) scale(1.15); }
+}
+
+.entete,
+.document,
+.pied {
+    position: relative;
+    z-index: 1;
+}
+
+/* En-tête : logo et sous-titre, comme la page d'accueil (en plus petit) */
+.entete {
+    padding: clamp(2.5rem, 9vh, 4.5rem) 1.25rem 1.75rem;
+    text-align: center;
+}
+
+.logo {
+    display: inline-block;
+    margin: 0;
+    /* letter-spacing ajoute un espace après la dernière lettre : compensé pour rester centré */
+    padding-left: 0.3em;
+    font: 800 clamp(2rem, 8vw, 3.25rem)/1.05 var(--police-logo);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: linear-gradient(180deg, #ffffff 25%, #a9f3ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 16px rgba(62, 230, 255, 0.35));
+}
+
+.sous-titre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0.85rem 0 0;
+    padding-left: 0.6em;
+    font: 600 0.85rem/1 var(--police);
+    letter-spacing: 0.6em;
+    text-transform: uppercase;
+    color: var(--texte-doux);
+}
+
+.sous-titre::before,
+.sous-titre::after {
+    content: "";
+    width: clamp(1.75rem, 9vw, 4.5rem);
+    height: 1px;
+}
+
+.sous-titre::before {
+    background: linear-gradient(90deg, transparent, var(--cyan));
+}
+
+.sous-titre::after {
+    background: linear-gradient(90deg, var(--violet), transparent);
+}
+
+/* Panneau en verre dépoli, contour en dégradé (deux fonds : intérieur et bordure) */
+.document {
+    width: calc(100% - 2.5rem);
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    border: 1px solid transparent;
+    border-radius: 20px;
+    background:
+        linear-gradient(var(--verre), var(--verre)) padding-box,
+        linear-gradient(140deg, rgba(62, 230, 255, 0.55), var(--trait) 40%, var(--trait) 60%, rgba(155, 123, 255, 0.55)) border-box;
+    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(16px);
+}
+
+.document h1 {
+    margin: 0 0 0.5rem;
+    font: 600 clamp(1.6rem, 5vw, 2.1rem)/1.15 var(--police);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--texte);
+}
+
+.chapeau {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--texte);
+}
+
+/* Titres de section : petit trait en dégradé devant */
+.document h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 2.25rem 0 0.75rem;
+    font: 600 1.3rem/1.2 var(--police);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte);
+}
+
+.document h2::before {
+    content: "";
+    flex: none;
+    width: 1.5rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+}
+
+.document p {
+    margin: 0.75rem 0;
+}
+
+.document strong {
+    color: var(--texte);
+    font-weight: 600;
+}
+
+/* Listes : puce lumineuse */
+.document ul {
+    margin: 0.75rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.document li {
+    position: relative;
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.document li::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0.65em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+}
+
+/* Code : petite étiquette, comme l'adresse des cartes de la page d'accueil */
+code {
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(62, 230, 255, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(62, 230, 255, 0.25);
+    color: var(--cyan);
+    font: 500 0.85em/1.2 var(--police-code);
+}
+
+a {
+    color: var(--cyan);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(62, 230, 255, 0.4);
+    transition: color 0.2s, border-color 0.2s;
+}
+
+a:hover {
+    color: var(--texte);
+    border-color: var(--violet);
+}
+
+.logo,
+.logo:hover {
+    border-bottom: 0;
+}
+
+/* Contour au clavier : jaune, bien distinct du cyan et du violet */
+a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* Bas de page */
+.pied {
+    margin-top: auto;
+    padding: 2rem 1.25rem 2.25rem;
+    text-align: center;
+    font-size: 1rem;
+    color: var(--texte-discret);
+}
+
+.pied a {
+    color: var(--texte-discret);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.pied a:hover {
+    color: var(--texte);
+    border-color: var(--cyan);
+}
+
+/* Moins de mouvement demandé par le système : halos fixes */
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
